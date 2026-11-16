@@ -32,3 +32,31 @@ Links from various places!
 - ACCESS-NRI progress towards alpha ice shelf config (basically the old RYF config with a couple of bug fixes, https://github.com/ACCESS-NRI/access-om3-configs/pull/1078)
 - ACCESS-OM3 executable used uses this MOM6 version https://github.com/ACCESS-NRI/MOM6/tree/ice-shelf-dev and is compiled using spack prerelease tool here https://github.com/ACCESS-NRI/ACCESS-OM3/pull/142 Requires code changes to nuopc mom cap and ice shelf code described here https://github.com/ACCESS-NRI/MOM6/issues/29 and here https://github.com/ACCESS-NRI/MOM6/pull/38
 - New config!! With updated MOM6 source and start time but otherwise the same as previous: https://github.com/claireyung/access-om3-configs/tree/ice_shelf_panan-iaf_v2026_reruntest
+
+## ANALYSIS!! At COSIMA workshop!
+
+Best control run to analyse: `/scratch/oz91/akm157/access-om3/archive/access-rom3-panan4km-iceshelf/`
+
+esm-datastore doesn’t work for some reason. To make your own do this: In ARE terminal,
+
+`build-esm-datastore --builder AccessOm3Builder --expt-dir /scratch/oz91/akm157/access-om3/archive/access-rom3-panan4km-iceshelf/ --cat-dir /scratch/x77/uuu123/access-rom3-panan4km-iceshelf-intake`
+
+Then in jupyter notebook: 
+```
+
+columns = [
+            "variable",
+            "variable_long_name",
+            "variable_standard_name",
+            "variable_cell_methods",
+            "variable_units",
+    ] 
+pathmain = "/scratch/x77/uuu123/access-rom3-panan4km-iceshelf-intake/"
+esm_datastore_control = intake.open_esm_datastore(
+    pathmain + "experiment_datastore.json", 
+    columns_with_iterables= columns)
+
+melt= esm_datastore_control.search(variable="melt",frequency='1mon').to_dask(xarray_open_kwargs={'decode_timedelta':True,
+                                                                 })
+
+```
